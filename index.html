@@ -324,9 +324,10 @@ body.nofuri rt{visibility:hidden}
 .ex .jp{line-height:2}
 .formula{line-height:2.1}
 #furiT{border:0;background:#f6f1e4;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--ink);margin-left:6px}#furiT.on{background:var(--lemon)}
-.hbtn button.big{flex:1 1 100%;background:var(--coral);color:#fff;font-size:17px;padding:14px 8px;box-shadow:0 4px 0 #8a5f00}
-#home .hbtn button.big{flex:1 1 100%;font-size:16px;padding:12px 6px}
-.hbtn button.pri{background:var(--lemon);color:var(--ink)}
+#home .hbtn.hall{margin:12px 0 0}
+#home .hbtn button.big{flex:1 1 100%;padding:24px 10px;font-size:24px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 0 #8a5f00;border-radius:20px}
+#home .hbtn button.big:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5f00}
+#home .hbtn button.go{background:#fff;color:var(--coral);border:2px solid var(--coral)}
 </style>
 </head>
 <body class="lock">
@@ -1011,19 +1012,20 @@ function renderHome(again){
   const e=c.ex[0];
   home.innerHTML=`<div class="hbox"><div id="hsbox"><input id="hq" placeholder="🔍 搜尋文法：に沿って、わけ、限り…" autocomplete="off" enterkeyhint="search"><div id="hsug" hidden></div></div><div class="hhello">にほんご N2 🌻</div>
   <div class="cd"><div class="cdl">距離 JLPT N2 考試（2027/7/4 日・暫定）還有</div><div class="cdn">${num}</div><div class="cds">${msg}</div></div>
-  <div class="hlab">${homeHit.seen?'📍 上次看到這裡':'🌱 從第一張開始'}　<span style="font-weight:600">${homeHit.u}</span></div>
+  <div class="hlab">${homeHit.seen?'📍 上次看到':'📍 從第一張開始'}　<span style="font-weight:600">${homeHit.u}</span></div>
   <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${c.t}${c.n4?'<span class="n4tag">🔁N3</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
   <div class="scene" onclick="replay(this)">${SCENES[c.scene]}</div>
   <div class="sec secf"><span class="lab">接續</span><div class="formula">${RB(c.form)}</div></div>
   <div class="sec secex"><span class="lab">例句</span><div class="ex open"><div class="jp">${RB(e.jp)}</div><div class="zh">${e.zh}</div></div></div></section>
-  <div class="hbtn"><button class="big" id="hAll">📚 全部卡片</button><button class="pri" id="hOpen">📖 ${homeHit.seen?'接著看這張':'開始看'}</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
+  <div class="hbtn hall"><button class="pri big" id="hAll">📚 全部卡片（${flat.length||UNITS.reduce((a,u)=>a+u.cards.length,0)} 張）</button></div>
+  <div class="hbtn"><button class="go" id="hOpen">▶ ${homeHit.seen?'從這張繼續':'開始看'}</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
   home.scrollTop=0;
   makeSearch(document.getElementById('hq'),document.getElementById('hsug'),c=>{openCard(c);closeHome()});
   if(window.matchMedia&&matchMedia('(hover:hover)').matches&&introDone)document.getElementById('hq').focus();
   const fm=home.querySelector('.formula');if(fm&&fm.scrollHeight>fm.clientHeight+1)fm.classList.add('fade');
   document.getElementById('hOpen').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();const k=flat.findIndex(f=>f.c===c);cur=k<0?0:k;render();closeHome()};
   document.getElementById('homePin').onclick=e=>{if(pins.has(c.no))pins.delete(c.no);else pins.add(c.no);savePins();updPin();e.currentTarget.classList.toggle('on',pins.has(c.no));document.getElementById('hPin').textContent='📌 我的釘選（'+pins.size+'）'};
-  document.getElementById('hAll').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));nav.hidden=false;navTitle();cur=0;build();render();closeHome()};
+  document.getElementById('hAll').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();cur=0;render();closeHome()};
   document.getElementById('hPin').onclick=()=>{setPinMode(true);closeHome()};
 }
 function openHome(){renderHome(true);home.classList.remove('out');document.body.classList.add('lock')}
