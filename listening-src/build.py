@@ -43,7 +43,10 @@ def mora(t):
 FIX = [('十分ぐらい', 'じゅっぷんぐらい'), ('一日中', 'いちにちじゅう'), ('一人暮らし', 'ひとりぐらし'),
        ('実家', 'じっか'), ('今夜中', 'こんやじゅう'), ('出張', 'しゅっちょう'),
        ('最初の十分', 'さいしょのじゅっぷん'), ('口数', 'くちかず'), ('今日中', 'きょうじゅう'), ('林様', 'はやしさま'),
-       ('林ですが', 'はやしですが'), ('質問1', 'しつもんいち'), ('質問2', 'しつもんに'), ('今週中', 'こんしゅうちゅう'), ('一人五万円', 'ひとりごまんえん')]
+       ('林ですが', 'はやしですが'), ('質問1', 'しつもんいち'), ('質問2', 'しつもんに'), ('今週中', 'こんしゅうちゅう'), ('一人五万円', 'ひとりごまんえん'),
+       ('毎日十分くらい', 'まいにちじゅっぷんくらい'), ('一日十分だけ', 'いちにちじゅっぷんだけ'), ('十分なら、どんなに', 'じゅっぷんなら、どんなに'),
+       ('バスで十分', 'バスでじゅっぷん'), ('歩いて十分', 'あるいてじゅっぷん'), ('一枠', 'ひとわく'), ('健太君', 'けんたくん'),
+       ('起こり得る', 'おこりうる')]
 def say(s):
     for a, b in FIX: s = s.replace(a, b)
     return s
@@ -119,7 +122,21 @@ TARGET = [1, 3, 0, 2, 1,           # 問題1 課題理解
           3, 1, None, None]        # 問題5 統合理解（3番固定）
 assert len(TARGET) == len(Q), (len(TARGET), len(Q))
 
+import importlib, random
+def auto_target(qs, seed):
+    rnd = random.Random(seed); out = []
+    for q in qs:
+        if q.get('sub'): out.append(None); continue
+        n = len(q.get('choices') or q.get('opts'))
+        out.append(rnd.randrange(n))
+    return out
+
 sets = [{'name': '第1回', 'qs': build_set(Q, TARGET)}]
+for r in range(2, 6):
+    try: m = importlib.import_module(f'data{r}')
+    except ModuleNotFoundError: continue
+    assert len(m.Q) == 32, (r, len(m.Q))
+    sets.append({'name': f'第{r}回', 'qs': build_set(m.Q, auto_target(m.Q, 1000 + r))})
 nums = [line('N', t, speak=t) for t in ['いち。', 'に。', 'さん。', 'よん。']]
 
 asyncio.run(synth_all())

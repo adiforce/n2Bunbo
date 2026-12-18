@@ -389,7 +389,7 @@ document.getElementById('resetSpeed').onclick=e=>{e.preventDefault();samples=[];
 if(!synth){ document.getElementById('warn').style.display='block'; }
 else { loadVoices(); synth.onvoiceschanged = loadVoices; }
 function renderSets(){
-  document.getElementById('sets').innerHTML = SETS.map((s,i)=>`<button class="${i===setIdx?'on':''}" data-i="${i}">${s.name}（${s.qs.length}題）</button>`).join('');
+  document.getElementById('sets').innerHTML = SETS.map((s,i)=>`<button class="${i===setIdx?'on':''}" data-i="${i}">${s.name}</button>`).join('');
   document.querySelectorAll('#sets button').forEach(b=>b.onclick=()=>{
     stopAll(); setIdx=+b.dataset.i; try{localStorage.setItem('n2listen_set',setIdx)}catch(e){}
     DATA=SETS[setIdx].qs; answers=store.get('answers_'+setIdx,{}); peeked={};
