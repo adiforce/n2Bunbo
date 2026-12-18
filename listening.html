@@ -81,7 +81,7 @@ main{padding:12px 14px;max-width:640px;margin:0 auto}
   <div class="speeds" id="speeds"></div>
   <div class="modes" id="modes"></div>
   <div class="dl"><button id="dlBtn">⬇️ 下載音檔（離線用）</button><span id="dlMsg"></span></div>
-  <div class="meter"><span id="meter">實測語速：尚未播放</span><span><a href="#" id="resetSpeed" style="color:var(--sub)">重設語速</a></span></div>
+  <div class="meter"><span id="meter">實測語速：尚未播放</span><span>N2 考試平均 ≈ 6.76 拍/秒　<a href="#" id="resetSpeed" style="color:var(--sub)">重設語速</a></span></div>
   <details>
     <summary>手機語音設定（只影響「手機語音」模式）</summary>
     旁白<select id="vN"></select>
@@ -114,13 +114,13 @@ const TYPE_HINT = {
   4:'聽一句話，選出最適當的回應。選項只用聽的。',
   5:'1、2番：聽多人討論，邊聽邊刪去選項，最後聽選項作答（只用聽的）。3番：先聽說明，再聽兩人對話，兩個人各選一個。'
 };
-const SPEEDS = [{k:'慢',v:4.5},{k:'稍慢',v:5.5},{k:'標準',v:6.15},{k:'稍快',v:7.0}];
+const SPEEDS = [{k:'慢',v:5.5},{k:'N3',v:6.15},{k:'N2 考試',v:6.76},{k:'稍快',v:7.4}];
 const NUMS = ['いち','に','さん','よん'];
 const store = {
   get(k,d){try{const v=localStorage.getItem('n2listen_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('n2listen_'+k,JSON.stringify(v))}catch(e){}}
 };
-let target = store.get('target', 6.15);
+let target = store.get('target', 6.76);
 let samples = store.get('samples', []).filter(x=>x>=4&&x<=12); // 每 1.0 rate 實測的 拍/秒
 function calibVal(){ if(!samples.length) return 0; const s=[...samples].sort((a,b)=>a-b); return s[Math.floor(s.length/2)]; }
 let mode = store.get('mode','rec');
